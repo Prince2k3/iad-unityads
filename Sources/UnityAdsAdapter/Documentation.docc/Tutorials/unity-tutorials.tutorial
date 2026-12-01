@@ -1,0 +1,8 @@
+@Tutorials(name: "iAd Unity Ads") {
+    @Intro(title: "Add an independent Unity Ads provider") {
+        Keep ad placements and views shared while configuring Unity at the application boundary.
+    }
+    @Chapter(name: "Integrate test inventory") {
+        @TutorialReference(tutorial: "doc:unity-integration")
+    }
+}

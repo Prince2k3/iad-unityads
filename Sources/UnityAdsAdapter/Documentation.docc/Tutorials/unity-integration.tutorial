@@ -1,0 +1,31 @@
+@Tutorial(time: 20) {
+    @Intro(title: "Connect Unity Ads to shared iAd hosts") {
+        Configure test inventory, prepare before presentation, and handle earned rewards independently of dismissal.
+    }
+    @Section(title: "Create application-owned configuration") {
+        @ContentAndMedia {
+            Add the independent iad-unityads package and the iAd core/UI products. Use your Unity test game and placement IDs through an ignored local configuration or scheme environment. Without those IDs this composition makes no ad request. Eligibility and privacy decisions belong to the application.
+        }
+        @Steps {
+            @Step {
+                Keep provider construction in the composition boundary and choose a fixed standard-banner placement. Map a positive reward value explicitly and use test mode while evaluating the integration.
+                @Code(name: "DemoComposition.swift", file: "unity-composition.swift")
+            }
+        }
+    }
+    @Section(title: "Present from the owning window") {
+        @ContentAndMedia {
+            SwiftUI and UIKit share preparation, single-use presentation, and typed receipt APIs. Reserve the known banner height and present rewarded ads only after an explicit user action.
+        }
+        @Steps {
+            @Step {
+                In SwiftUI, own the client outside the feature view and read the scene environment supplied by adHost. Update the reward counter only from the authoritative receipt callback.
+                @Code(name: "UnityAdsSwiftUI.swift", file: "unity-swiftui-app.swift")
+            }
+            @Step {
+                In UIKit, keep the scene context until actual disconnection and register a presenter attached to that window. Reward finality can outlive UI dismissal; a production wallet service should own its pending fulfillment independently of this demonstration screen.
+                @Code(name: "UnityAdsUIKit.swift", file: "unity-uikit-app.swift")
+            }
+        }
+    }
+}

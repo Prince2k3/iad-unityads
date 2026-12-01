@@ -1,0 +1,81 @@
+name: UnityAdsExamples
+options:
+  deploymentTarget:
+    iOS: '18.0'
+packages:
+  iAd:
+    path: ../../iad
+  iAdUnityAds:
+    path: ..
+settings:
+  base:
+    SWIFT_VERSION: '6.0'
+    CODE_SIGNING_ALLOWED: NO
+    GENERATE_INFOPLIST_FILE: YES
+    TARGETED_DEVICE_FAMILY: '1,2'
+targets:
+  UnityAdsSwiftUI:
+    type: application
+    platform: iOS
+    sources: [UnityAdsSwiftUI, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.iad.unityads.swiftui
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    dependencies:
+      - package: iAd
+        products: [AdCore, AdRuntime, AdUIKit, AdSwiftUI]
+      - package: iAdUnityAds
+        product: UnityAdsAdapter
+  UnityAdsUIKit:
+    type: application
+    platform: iOS
+    sources: [UnityAdsUIKit, Shared]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.iad.unityads.uikit
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+    dependencies:
+      - package: iAd
+        products: [AdCore, AdRuntime, AdUIKit, AdSwiftUI]
+      - package: iAdUnityAds
+        product: UnityAdsAdapter
+  UnityAdsTestHost:
+    type: application
+    platform: iOS
+    sources: [TestHost]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.iad.unityads.testhost
+        INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
+  UnityAdsVerification:
+    type: bundle.unit-test
+    platform: iOS
+    sources: [../Tests/UnityAdsAdapterTests]
+    dependencies:
+      - target: UnityAdsTestHost
+      - package: iAdUnityAds
+        product: UnityAdsAdapter
+      - package: iAd
+        products: [AdCore, AdRuntime, AdTesting]
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.iad.unityads.tests
+        TEST_HOST: $(BUILT_PRODUCTS_DIR)/UnityAdsTestHost.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/UnityAdsTestHost
+        BUNDLE_LOADER: $(TEST_HOST)
+schemes:
+  UnityAdsSwiftUI:
+    build:
+      targets:
+        UnityAdsSwiftUI: all
+  UnityAdsUIKit:
+    build:
+      targets:
+        UnityAdsUIKit: all
+  UnityAdsVerification:
+    build:
+      targets:
+        UnityAdsTestHost: all
+    test:
+      targets:
+        - UnityAdsVerification
