@@ -1,7 +1,5 @@
 import SwiftUI
-import AdCore
-import AdRuntime
-import AdSwiftUI
+import iAd
 
 @main struct UnityDemoApp: App {
     var body: some Scene { WindowGroup {

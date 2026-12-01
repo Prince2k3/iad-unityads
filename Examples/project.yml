@@ -24,7 +24,7 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
     dependencies:
       - package: iAd
-        products: [AdCore, AdRuntime, AdUIKit, AdSwiftUI]
+        product: iAd
       - package: iAdUnityAds
         product: UnityAdsAdapter
   UnityAdsUIKit:
@@ -37,7 +37,7 @@ targets:
         INFOPLIST_KEY_UIApplicationSceneManifest_Generation: YES
     dependencies:
       - package: iAd
-        products: [AdCore, AdRuntime, AdUIKit, AdSwiftUI]
+        product: iAd
       - package: iAdUnityAds
         product: UnityAdsAdapter
   UnityAdsTestHost:

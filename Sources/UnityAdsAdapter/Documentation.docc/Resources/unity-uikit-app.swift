@@ -1,7 +1,5 @@
 import UIKit
-import AdCore
-import AdRuntime
-import AdUIKit
+import iAd
 
 @main final class UnityUIKitApp: UIResponder, UIApplicationDelegate {
     func application(_ application: UIApplication, configurationForConnecting session: UISceneSession, options: UIScene.ConnectionOptions) -> UISceneConfiguration {

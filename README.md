@@ -16,15 +16,15 @@ In Xcode, choose **File → Add Package Dependencies** and enter:
 https://github.com/Prince2k3/iad-unityads.git
 ```
 
-Select version **0.5.0** and add the `UnityAdsAdapter` product.
+Select version **0.6.0** and add the `UnityAdsAdapter` product.
 
 For a Swift package:
 
 ```swift
-.package(url: "https://github.com/Prince2k3/iad-unityads.git", exact: "0.5.0")
+.package(url: "https://github.com/Prince2k3/iad-unityads.git", exact: "0.6.0")
 ```
 
-Reference the product with `.product(name: "UnityAdsAdapter", package: "iad-unityads")`. Add [iAd](https://github.com/Prince2k3/iad#installation) for its SwiftUI or UIKit products.
+Reference the product with `.product(name: "UnityAdsAdapter", package: "iad-unityads")`. Add [iAd](https://github.com/Prince2k3/iad#installation) and select its `iAd` product for SwiftUI and UIKit APIs.
 
 The package uses Unity Ads 4.22.0.
 
@@ -33,8 +33,7 @@ The package uses Unity Ads 4.22.0.
 Create a Unity Ads project and ad units, then map your placement IDs to those units:
 
 ```swift
-import AdCore
-import AdRuntime
+import iAd
 import UnityAdsAdapter
 
 enum Placements {

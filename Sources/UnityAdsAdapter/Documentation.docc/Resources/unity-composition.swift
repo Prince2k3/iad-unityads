@@ -1,6 +1,5 @@
 import Foundation
-import AdCore
-import AdRuntime
+import iAd
 import UnityAdsAdapter
 
 @MainActor final class DemoComposition {
